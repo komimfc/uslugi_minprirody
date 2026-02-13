@@ -1,0 +1,556 @@
+<div style="font-family:'Times New Roman';">
+    <#assign documentType_comboData={"RUS_PASSPORT" : "Паспорт гражданина Российской Федерации" , "RESIDENCE_PERMIT"
+        : "Вид на жительство в Российской Федерации" , "DRIVER_LICENSE"
+        : "Водительское удостоверение Российской Федерации" , "MILITARY_ID" : "Военный билет" , "TEMPORARY_ID_CARD"
+        : "Временное удостоверение личности гражданина Российской Федерации" , "DIP_PASPORT"
+        : "Дипломатический паспорт гражданина Российской Федерации" , "DOC_ON_BORDER"
+        : "Документ удостоверяющий личность предъявленный при пересечении границы Российской Федерации" , "INT_PASSPORT"
+        : "Заграничный Паспорт гражданина Российской Федерации" , "MIGRATION_CARD" : "Миграционная карта"
+        , "KGZ_PASSPORT" : "Паспорт гражданина Кыргызской республики" , "AZE_PASSPORT"
+        : "Паспорт гражданина Республики Азербайджан" , "BLR_PASSPORT" : "Паспорт гражданина Республики Беларусь"
+        , "KAZ_PASSPORT" : "Паспорт гражданина Республики Казахстан" , "TJK_PASSPORT"
+        : "Паспорт гражданина Республики Таджикистан" , "UZB_PASSPORT" : "Паспорт гражданина Республики Узбекистан"
+        , "USSR_PASSPORT_1974" : "Паспорт гражданина СССР образца 1974 года" , "UKR_PASSPORT"
+        : "Паспорт гражданина Украины" , "FOREIGN_PASSPORT" : "Паспорт иностранного гражданина (лица без гражданства)"
+        , "SEAMAN_PASSPORT" : "Паспорт моряка (удостоверение личности моряка)" , "MED_POLICY"
+        : "Полис обязательного медицинского страхования Российской Федерации" , "TEMP_RESIDENCE_PERMIT"
+        : "Разрешение на временное проживание" , "BIRTH_CERTIFICATE" : "Свидетельство о рождении гражданина"
+        , "PRISON_CERTIFICATE" : "Справка об освобождении из мест лишения свободы" , "REFUGEE_CERTIFICATE"
+        : "Удостоверение беженца" , "MILITARY_CERTIFICATION"
+        : "Удостоверение личности военнослужащего Российской Федерации" , "KAZ_ID_CARD"
+        : "Удостоверение личности гражданина Республики Казахстан" } />
+
+    <table border="0" cellpadding="0" cellspacing="0" style="font-size: 11px; width: 100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width:30%;height:18px;font-size:11px;">
+                    <table align="center" border="1" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+                        <tbody>
+                            <tr>
+                                <td style="width:50%;height:18px;">N запроса <font color="blue">
+                                        <1>
+                                    </font>
+                                </td>
+                                <td style="width:50%;height:18px;">${order.getOrderNumber()}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+
+                <td style="width:5%;height:18px;font-size:12px;"></td>
+
+                <td style="width:65%;height:18px;text-align: center;border-bottom:1px solid;">Министерство природных
+                    ресурсов и охраны<br />
+                    окружающей среды Республики Коми<br /></td>
+            </tr>
+
+            <tr>
+                <td style="width:30%;height:10px;"></td>
+                <td style="width:5%;height:10px;"></td>
+                <td style="width:65%;height:10px;text-align: center;font-size:10px;">(Орган, обрабатывающий запрос
+                    на предоставление услуги)</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <br />
+    <div style="text-align: center;"><span style="font-size:11px;align=" center";">Данные заявителя</span></div>
+    <br />
+
+    <table border="1" cellpadding="0" cellspacing="0" style="font-size: 11px; width: 100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width:15%;height:18px;">Фамилия</td>
+                <td style="width:85%;height:18px;font-size:11px;">${form.lastName!""}</td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Имя</td>
+                <td style="width:85%;height:18px;font-size:11px;">${form.firstName!""}</td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Отчество <font color="blue">
+                        <2>
+                    </font>
+                </td>
+                <td style="width:85%;height:18px;font-size:11px;">${form.patronymic!""}</td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Дата рождения</td>
+                <td style="width:85%;height:18px;font-size:11px;">${form.birthDate!""}</td>
+            </tr>
+            <#-- <tr>
+                <td style="width:15%;height:18px;">СНИЛС</td>
+                <td style="width:85%;height:18px;font-size:11px;">${form.snils!""}</td>
+                </tr>
+                <tr>
+                    <td style="width:15%;height:18px;">Национальность</td>
+                    <td style="width:85%;height:18px;font-size:11px;">${form.textfield_2!""}</td>
+                </tr> -->
+        </tbody>
+    </table>
+
+    <br />
+    <div style="text-align: center;"><span style="font-size:12px;align=" center"">Документ, удостоверяющий личность
+            заявителя</span></div>
+    <br />
+
+    <table border="1" cellpadding="0" cellspacing="0" style="font-size: 11px; width: 100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width:15%;height:18px;">Вид</td>
+                <td colspan="4" style="width:85%;height:18px;font-size:11px;">
+                    ${order.requester.document.documentType.identityDocumentName!''}</td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Серия</td>
+                <td style="width:15%;height:18px;">${form.passportSeries!""}</td>
+                <td style="width:17%;height:18px;">Номер</td>
+                <td colspan="2" style="width:53%;height:18px;">${form.passportNo!""}</td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Выдан</td>
+                <td colspan="2" style="width:32%;height:18px;">${form.authority!""}</td>
+                <td style="width:18%;height:18px;">Дата выдачи</td>
+                <td style="width:35%;height:18px;font-size:11px;">${form.dateOfIssue!""}</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <br />
+    <div style="text-align: center;"><span style="font-size:11px;align=" center"">Адрес регистрации</span></div>
+    <br />
+    <table border="1" cellpadding="0" cellspacing="0" style="font-size: 11px; width: 100%;" width="100%">
+        <tbody>
+
+            <tr>
+                <td style="width:15%;height:18px;">Индекс</td>
+                <td style="width:15%;height:18px;">
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.post_index!""}
+                </td>
+                <td colspan="2" style="width:35%;height:18px;">Регион</td>
+                <td colspan="2" style="width:35%;height:18px;">
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.region!""}
+                </td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Район</td>
+                <td style="width:15%;height:18px;">
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.district!""}
+                </td>
+                <td colspan="2" style="width:35%;height:18px;">Населенный пункт</td>
+                <td colspan="2" style="width:35%;height:18px;">
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.city!""}
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.town!""}</td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Улица</td>
+                <td colspan="5" style="width:85%;height:18px;font-size:11px;">
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.street!""}
+                </td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Дом</td>
+                <td style="width:15%;height:18px;">
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.house?trim?keep_before("
+                    к")!""}</td>
+                <td style="width:17%;height:18px;">Корпус</td>
+                <td style="width:18%;height:18px;">
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.building1!""}
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.building2!""}
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.building3!""}
+                </td>
+                <td style="width:17%;height:18px;">Квартира</td>
+                <td style="width:18%;height:18px;">
+                    ${order.requesters[0].registrationAddressKladrFullAddrJson?replace("null","\"\"")?eval.apartment!""}
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+
+    <br />
+    <div style="text-align: center;"><span style="font-size:12px;align=" center"">Почтовый адрес заявителя</span></div>
+    <br />
+
+    <table border="1" cellpadding="0" cellspacing="0" style="font-size: 12px; width: 100%;" width="100%">
+        <tbody>
+
+            <tr>
+                <td style="width:15%;height:18px;">Индекс</td>
+                <td style="width:15%;height:18px;">
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.post_index!""}
+                </td>
+                <td colspan="2" style="width:35%;height:18px;">Регион</td>
+                <td colspan="2" style="width:35%;height:18px;">
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.region!""}</td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Район</td>
+                <td style="width:15%;height:18px;">
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.district!""}
+                </td>
+                <td colspan="2" style="width:35%;height:18px;">Населенный пункт</td>
+                <td colspan="2" style="width:35%;height:18px;">
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.city!""}
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.town!""}</td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Улица</td>
+                <td colspan="5" style="width:85%;height:18px;font-size:11px;">
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.street!""}</td>
+            </tr>
+            <tr>
+                <td style="width:15%;height:18px;">Дом</td>
+                <td style="width:15%;height:18px;">
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.house?trim?keep_before("
+                    к")!""}</td>
+                <td style="width:17%;height:18px;">Корпус</td>
+                <td style="width:18%;height:18px;">
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.building1!""}
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.building2!""}
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.building3!""}
+                </td>
+                <td style="width:17%;height:18px;">Квартира</td>
+                <td style="width:18%;height:18px;">
+                    ${order.requesters[0].residenceAddressKladrFullAddrJson?replace("null","\"\"")?eval.apartment!""}
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <br />
+    <table border="1" cellpadding="0" cellspacing="0" style="font-size: 12px; width: 100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width:15%;height:18px;">Контактные данные</td>
+                <td style="width:85%;height:18px;font-size:11px;">
+
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+                        <tbody>
+                            <tr>
+                                <td style="width:5%;height:20px;border-bottom:1px solid;">Тел.:
+                                    ${form.mobilePhone!""} ${form.phoneNumber!""}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="justify" style="font-size:11px;width:95%;height:20px;">Адрес электронной
+                                    почты <font color="blue">
+                                        <2>
+                                    </font>:
+                                    ${form.email!""}
+                                </td>
+                            </tr>
+
+
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br />
+    <br />
+    <div style="text-align: center;"><span style="font-size:12px;align=" center"">ЗАЯВЛЕНИЕ</span></div>
+    <br />
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width:5%;height:20px;"></td>
+                <td style="width:55%;height:20px;font-size:12px;">Прошу выдать мне охотничий билет единого федерального
+                    образца</td>
+                <td align="justify" style="width:40%;height:20px;border-bottom:1px solid;">
+                    <#if form.checkbox_3?has_content> на бумажном носителе <#else>
+                    </#if>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td align="justify" style="height:20px;border-bottom:1px solid;">
+                    <#if form.checkbox_2?has_content> проставить отметку "Осуществление охоты в качестве основы своего
+                        существования"<#else>
+                    </#if>
+                </td>
+            </tr>
+            <tr>
+                <td align="justify" style="height:20px;border-bottom:1px solid;">
+                    <#if form.checkbox_4?has_content> проставить отметку "Охота в целях обеспечения ведения
+                        традиционного образа жизни и осуществления традиционной хозяйственной деятельности
+                        осуществляется свободно (без каких-либо разрешений) в объеме добычи охотничьих ресурсов,
+                        необходимом для удовлетворения личного потребления"<#else>
+                    </#if>
+                    <#if form.textfield_2?has_content> национальность: ${form.textfield_2!""} <#else>
+                    </#if>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width:5%;height:20px;"></td>
+                <td style="width:45%;height:20px;font-size:12px;">С требованиями охотничьего минимума ознакомлен</td>
+                <td align="justify" style="width:50%;height:20px;border-bottom:1px solid;"></td>
+            </tr>
+            <tr>
+                <td style="width:5%;height:7px;"></td>
+                <td style="width:45%;height:7px;"></td>
+                <td align="center" style="width:50%;height:7px;">(подпись заявителя)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td align="justify" style="height:20px;border-bottom:1px solid;">${form.textfield_3!""}</td>
+            </tr>
+            <tr>
+                <td align="center" style="height:7px;">наименование исполнительного орган Республики Коми,
+                    осуществившего проведенение проверки у заявителя знаний, входящих в охотминимум</td>
+            </tr>
+        </tbody>
+    </table>
+    <br />
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width:5%;height:20px;"></td>
+                <td style="width:75%;height:20px;font-size:12px;">Непогашенной или неснятой судимости за совершение
+                    умышленного преступления не имею </td>
+                <td align="justify" style="width:20%;height:20px;border-bottom:1px solid;"></td>
+            </tr>
+            <tr>
+                <td style="width:5%;height:7px;"></td>
+                <td style="width:75%;height:7px;"></td>
+                <td align="center" style="width:20%;height:7px;">(подпись заявителя)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td align="justify" style="height:20px;border-bottom:1px solid;"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width:5%;height:20px;"></td>
+                <td style="width:72%;height:20px;font-size:12px;">Для проверки указанных сведений согласен на обработку
+                    своих персональных данных</td>
+                <td align="justify" style="width:18%;height:20px;border-bottom:1px solid;"></td>
+            </tr>
+            <tr>
+                <td style="width:5%;height:10px;"></td>
+                <td style="width:72%;height:10px;"></td>
+                <td align="center" style="width:18%;height:10px;">(подпись заявителя)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td align="justify" style="height:20px;border-bottom:1px solid;"></td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <br />
+    <div style="text-align: center;"><span style="font-size:12px;align=" center"">Представлены следующие
+            документы</span></div>
+    <br />
+
+    <table border="1" cellpadding="0" cellspacing="0" style="font-size: 12px; width: 100%;" width="100%">
+        <tbody>
+
+            <#assign documentIndex=0>
+                <#list form?keys as key>
+                    <#if key?ends_with("_documentProvided") && form[key?replace("_documentProvided", "_document"
+                        )]?has_content && form[key]?has_content && form[key]=="on">
+                        <#if form[key?replace("_documentProvided", "_document" )]?contains("Расписка") ||
+                            form[key?replace("_documentProvided", "_document" )]=="Заявление">
+                            <#else>
+                                <#assign documentIndex++>
+
+                                    <tr style="text-align: left;">
+                                        <td style="width:5%;height:18px;">${documentIndex}</td>
+                                        <td style="width:95%;height:18px;font-size:12px;">
+                                            <#if form[key?replace("_documentProvided", "_document" )]?ends_with(":")>
+                                                ${form[key?replace("_documentProvided", "_document")]?replace(":","")}
+                                                <#else>
+                                                    <#if form[key?replace("_documentProvided", "_document"
+                                                        )]?contains("Документ, подтверждающий полномочия
+                                                        представителя")>Документ, подтверждающий полномочия
+                                                        представителя<#else>
+                                                            ${form[key?replace("_documentProvided", "_document")]}</#if>
+                                            </#if>
+                                        </td>
+
+                                    </tr>
+                        </#if>
+                    </#if>
+                </#list>
+
+
+                <#list form['default_document'] as clonekey>
+                    <#if clonekey?is_hash>
+                        <#list clonekey?keys as field>
+                            <#if field?ends_with("_documentProvided") && clonekey[field]?has_content &&
+                                clonekey[field]=="on" && clonekey[field?replace("_documentProvided", "_document"
+                                )]?has_content>
+                                <#assign documentIndex++>
+
+                                    <tr style="text-align: left;">
+                                        <td style="width:5%;height:18px;">${documentIndex}</td>
+                                        <td style="width:95%;height:18px;font-size:12px;">
+                                            <#if clonekey[(field?replace("_documentProvided", "_document"
+                                                ))]?ends_with(":")>${clonekey[(field?replace("_documentProvided",
+                                                "_document"))]?replace(":","")}<#else>
+                                                    ${clonekey[(field?replace("_documentProvided", "_document"))]}</#if>
+                                        </td>
+
+                                    </tr>
+
+                            </#if>
+                        </#list>
+                    </#if>
+                </#list>
+
+                <#if documentIndex==0>
+                    <tr style="text-align: left;">
+                        <td style="width:5%;height:18px;">1</td>
+                        <td style="width:95%;height:18px;font-size:12px;">Отсутствуют</td>
+                    </tr>
+                    <#else>
+                </#if>
+        </tbody>
+    </table>
+
+    <br />
+    <table border="1" cellpadding="0" cellspacing="0" style="font-size: 11px; width: 100%;" width="100%">
+        <tbody>
+
+            <tr>
+                <td align="justify" style="height:50px;">Место получения результата предоставления услуги</td>
+                <td style="width:50%;height:18px;font-size:11px;">
+                    <#if order.getReceptionPlaceValue()=="Орган власти">
+                        <#if order.getSubDepartment()?has_content>
+                            ${order.getSubDepartment().getTitle()!''}<br />(${order.getSubDepartment().address!''})
+                            <#else>${order.getDepartment().getTitle()!''} <br />(${order.getDepartment().address!''})
+                        </#if>
+                        <#else>
+                            ${order.getReceptionPlaceValue()!''} <br />(${order.receiptMfc.address!''})
+                    </#if>
+
+                </td>
+            </tr>
+
+            <tr>
+                <td style="width:50%;height:18px;">Способ получения результата</td>
+                <td style="width:50%;height:18px;font-size:11px;">
+
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+                        <tbody>
+                            <tr>
+                                <td style="width:5%;height:20px;border-bottom:1px solid;">
+                                    <#if form.combobox_0=="Через МФЦ">Лично в МФЦ на бумажном носителе<#else>
+                                            ${form.combobox_0!''}</#if>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="justify" style="font-size:11px;width:95%;height:20px;">
+                                    <#if form.combobox_0=="Почтовым отправлением">${form.residenceAddress!""}<#else>
+                                    </#if>
+                                </td>
+                            </tr>
+
+
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+
+
+        </tbody>
+    </table>
+
+    <br />
+    <br />
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="103%">
+        <tbody>
+            <tr>
+                <td style="width:30.76%;height:1px;border-bottom:1px solid;text-align: center;">
+                    ${cDate?date?string("dd.MM.yyyy")}</td>
+                <td style="width:30.74%;height:1px;">
+                </td>
+                <td style="width:38.5%;height:1px;border-bottom:1px solid;">
+                    <#if order.orderRequesterRepresentatives[0]?has_content>
+                        <div style="margin-left: 90px;">/
+                            ${order.orderRequesterRepresentatives[0].representative.lastName!''}
+                            ${order.orderRequesterRepresentatives[0].representative.firstName!''}
+                            ${order.orderRequesterRepresentatives[0].representative.patronymic!''}</div>
+                        <#else>
+                            <div style="margin-left: 90px;">/ ${order.requesters[0].lastName!""}
+                                ${order.requesters[0].firstName!""} ${order.requesters[0].patronymic!""}</div>
+                    </#if>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 30.76%; height: 1px; text-align: center;">
+                    <span style="font-size:12px;">Дата</span>
+                </td>
+                <td style="width:30.74%;height:1px;">
+                </td>
+                <td style="width: 38.5%; height: 1px; text-align: center;">
+                    <span style="font-size:12px;">Подпись/ФИО <font color="blue">
+                            <2>
+                        </font></span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width: 30%;height:15px;border-bottom:1px solid;"></span></td>
+                <td style="width: 70%;height:15px;"></span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" width="100%">
+        <tbody>
+            <tr>
+                <td style="width:5%;height:5px;"></td>
+                <td style="font-size:10px;width:90%;height:10px;">
+                    <1> номер не указывается;
+                </td>
+            </tr>
+            <tr>
+                <td style="width:5%;height:5px;"></td>
+                <td style="font-size:10px;width:90%;height:10px;">
+                    <2> указывается при наличии.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
